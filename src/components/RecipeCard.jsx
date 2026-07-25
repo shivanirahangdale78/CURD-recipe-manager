@@ -1,22 +1,34 @@
 import { Link } from "react-router-dom";
 
+const RecipeCard = ({ recipe }) => {
+  const { id, image, title, desc, chef } = recipe;
 
-
-const RecipeCard = (props) => {
-    const{id,image,title,desc,chef}=props.recipe;
   return (
-       <Link
-        to={`/recipes/details/${id}`}
-        className="duration-150 hover:scale-101 mr-3 mb-3 block w-[23vw] rounded overflow-hidden shadow">
-         <img className="object-cover w-full h-[20vh]" src={image} alt=""/>
-         <h1 className="px-2 mt-2 font-black">{title}</h1>
-         <small className="px-2 text-red-400">{chef}</small>
-         <p className="px-2 pb-3">
-            {desc.slice(0,100)}...{""}
-            <small className="text-blue-400">more</small>
-         </p>
-       </Link>
-    
+    <Link
+      to={`/recipes/details/${id}`}
+      className="w-full sm:w-[45%] md:w-[30%] lg:w-[23%] bg-gray-700 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:scale-105 duration-300"
+    >
+      <img
+        className="w-full h-52 object-cover"
+        src={image}
+        alt={title}
+      />
+
+      <div className="p-4">
+        <h2 className="text-xl font-bold text-orange-400">
+          {title}
+        </h2>
+
+        <p className="text-sm text-gray-300 mt-1">
+          By {chef}
+        </p>
+
+        <p className="text-gray-400 mt-3">
+          {desc.slice(0, 80)}...
+          <span className="text-blue-400 ml-1">Read More</span>
+        </p>
+      </div>
+    </Link>
   );
 };
 

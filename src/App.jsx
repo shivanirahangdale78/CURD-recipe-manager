@@ -1,14 +1,16 @@
-import Navbar from "./components/Navbar"
-import Mainroutes from "./routes/Mainroutes"
+import Navbar from "./components/Navbar";
+import Mainroutes from "./routes/Mainroutes";
 
 const App = () => {
-  
   return (
-    <div className="py-10 px-[10%] w-screen h-screen text-white font-thin bg-gray-800">
-      <Navbar/>
-      <Mainroutes/>
-    </div>
-  )
-}
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
+      <Navbar />
 
-export default App
+      <main className="max-w-7xl mx-auto px-6 py-8">
+        <Mainroutes />
+      </main>
+    </div>
+  );
+};
+
+export default App;
